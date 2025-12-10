@@ -1,3 +1,4 @@
+using ASM_FINAL_APDP.Service;
 using Microsoft.EntityFrameworkCore;
 using SE07203_F1.Data;
 
@@ -20,6 +21,7 @@ builder.Services.AddSession(
         options.IdleTimeout = TimeSpan.FromMinutes(20);
     }
 );
+builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 
 var app = builder.Build();
 
